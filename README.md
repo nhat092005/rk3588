@@ -7,10 +7,11 @@ Meta-repo for the PPE detection on RK3588 project. It pins the sub-repos as subm
 | `common/` | `rk3588-common` | Contracts shared by PC and board (package `rk3588_common`) |
 | `ai/` | `rk3588-ai` | Train, export, evaluate, NPU analysis, experiments |
 | `deploy/` | `rk3588-deploy` | C++ app and board-side code |
-| `docs/` | `rk3588-docs` | Sphinx documentation |
 | `3rdparty/rknn-toolkit2/` | `airockchip/rknn-toolkit2` at `v2.3.2` | `rknn_api.h` for the C++ code, rknn-toolkit2 (PC) and RKNN-Toolkit-Lite2 (board) wheels. Rockchip files are proprietary, so they are referenced, not copied |
 
 `tmp/` is local scratch space and is not tracked.
+
+`docs/` is the Sphinx documentation, an independent repo that is not pinned here: `git clone https://github.com/nhat092005/rk3588-docs docs`.
 
 Clone: `git clone https://github.com/nhat092005/rk3588`, then `make init` and `make sync`. A plain `--recurse-submodules` would also download all of rknn-toolkit2 (about 2 GB), `make init` takes only the headers and the two wheels (about 40 MB).
 Update pins after a sub-repo moves: commit inside the sub-repo, push, then commit the new pointer here.
