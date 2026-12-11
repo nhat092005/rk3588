@@ -23,7 +23,7 @@ VENV := .venv/bin
 # rknn-toolkit2 is 2 GB, so it is cloned here, sparse (headers and two wheels, 40 MB), and not by
 # `git submodule update`, which would check out all of it. The commit must equal the pin.
 init:
-	git submodule update --init common ai deploy docs
+	git submodule update --init common ai deploy
 	@[ -e $(RKNN_DIR)/.git ] || git clone -q --filter=blob:none --sparse --depth 1 \
 		--branch $(RKNN_TAG) $(RKNN_URL) $(RKNN_DIR)
 	git -C $(RKNN_DIR) sparse-checkout set --no-cone \
@@ -117,6 +117,7 @@ check-board:
 	ssh $(BOARD) 'bash $(BOARD_DIR)/deploy/sh/env/run_tests.sh $(BOARD_MODEL)'
 
 # Build and serve Sphinx docs at http://localhost:8000 (bootstraps docs/.venv on first run).
+# docs/ is not a submodule: git clone https://github.com/nhat092005/rk3588-docs docs
 docs: docs/.venv/bin/sphinx-build
 	$(MAKE) -C docs check
 	docs/.venv/bin/python -m http.server -d docs/_build/html 8000
