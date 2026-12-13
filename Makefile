@@ -122,6 +122,9 @@ docs: docs/.venv/bin/sphinx-build
 	$(MAKE) -C docs check
 	docs/.venv/bin/python -m http.server -d docs/_build/html 8000
 
+docs/requirements.txt:
+	@echo "docs/ is missing: git clone https://github.com/nhat092005/rk3588-docs docs"; false
+
 docs/.venv/bin/sphinx-build: docs/requirements.txt
 	uv venv docs/.venv
 	uv pip install --python docs/.venv/bin/python -r docs/requirements.txt
