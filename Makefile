@@ -87,7 +87,7 @@ sync-board-py:
 	$(RSYNC) deploy/sh/ $(BOARD):$(BOARD_DIR)/deploy/sh/
 	$(RSYNC) deploy/python/ $(BOARD):$(BOARD_DIR)/deploy/python/
 	$(RSYNC) deploy/tools/ $(BOARD):$(BOARD_DIR)/deploy/tools/
-	$(RSYNC) deploy/resource/ $(BOARD):$(BOARD_DIR)/deploy/resource/
+	$(RSYNC) --exclude /original/ deploy/resource/ $(BOARD):$(BOARD_DIR)/deploy/resource/
 	rsync -a deploy/requirements-board.txt $(BOARD):$(BOARD_DIR)/deploy/
 	$(RSYNC) common/python/ $(BOARD):$(BOARD_DIR)/common/python/
 	$(RSYNC) common/tests/ $(BOARD):$(BOARD_DIR)/common/tests/
