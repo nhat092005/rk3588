@@ -18,7 +18,7 @@ PPE detection on the Orange Pi 5 (RK3588). This meta-repo pins the sub-repos as 
 
 ## Set up
 
-Needs `uv` and `g++-11-aarch64-linux-gnu`.
+Needs `uv`, `g++-11-aarch64-linux-gnu` and `shellcheck` (`uv tool install shellcheck-py`).
 
 ```bash
 git clone https://github.com/nhat092005/rk3588 && cd rk3588
@@ -36,7 +36,7 @@ Do not clone with `--recurse-submodules`: it downloads all of rknn-toolkit2 (2 G
 
 | Command | Where | Action |
 |---|---|---|
-| `make check` | PC | Lint, format, overlap and path checks, Python tests |
+| `make check` | PC | Lint, format, shellcheck, overlap and path checks, Python tests |
 | `make sysroot` | PC | Copy the board's headers and libraries (2 GB). Redo after a board OS or librknnrt change |
 | `make build-board` | PC | Cross-compile `deploy/`. Fails if a binary needs glibc above 2.35 (`MAX_GLIBC`) |
 | `make sync-board` | PC to board | Build, then copy everything to `~/rk3588-board/` |
